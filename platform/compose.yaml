@@ -17,6 +17,10 @@ services:
     # signature, and writes CADDY_IMAGE=ghcr.io/...@sha256:... into .env, so
     # the server always runs a verified, digest-pinned image.
     image: ${CADDY_IMAGE:-ghcr.io/karan-sss/caddy-cloudflare:latest}
+    # Fixed name, like every other platform service: the Grafana "Caddy not
+    # running" alert matches container_last_seen{name="caddy"}, and
+    # `make logs s=caddy` uses it. Without it Compose names it platform-caddy-1.
+    container_name: caddy
     restart: unless-stopped
     # The Caddyfile is a single-file bind mount: replacing it on the host is
     # invisible to a running container. deploy-platform sets CADDYFILE_SHA, so
